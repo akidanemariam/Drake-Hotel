@@ -4,6 +4,20 @@
 
 pnpm workspace monorepo using TypeScript. Each package manages its own dependencies.
 
+## Artifacts
+
+### Drake Website (`artifacts/drake-website`)
+- **Kind**: React + Vite web app
+- **Preview path**: `/`
+- **Port**: 23594
+- **Description**: Marketing/fan site for "Drake Hotel & Adventure Park Ethiopia" — a luxury hotel and adventure park in Mekelle, Tigray.
+- **Theme**: Dark luxury — amber/gold primary, Playfair Display serif font, near-black backgrounds
+- **Pages**: Home, About, Hotel, Adventure Park, Dining, Shopping, Events, Contact, 404
+- **Components**: Layout (nav + footer), GalleryGrid, Testimonials (auto-rotating carousel), FAQSection (accordion)
+- **Routing**: Wouter client-side router
+- **Animation**: Framer Motion (parallax hero, scroll-triggered reveals)
+- **No backend required** — frontend-only, static site
+
 ## Stack
 
 - **Monorepo tool**: pnpm workspaces
