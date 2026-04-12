@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Drake Website"
+version = "1.0.0"
+id = "artifacts/drake-website"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23594
+
+[services.development]
+run = "pnpm --filter @workspace/drake-website run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/drake-website", "run", "build" ]
+publicDir = "artifacts/drake-website/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23594"
+BASE_PATH = "/"
