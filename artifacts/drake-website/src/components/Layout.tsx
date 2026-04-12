@@ -1,14 +1,13 @@
 import React from "react";
 import { Link, useLocation } from "wouter";
-import { Menu, X, Instagram, Facebook, Twitter, Mail, MapPin, Phone } from "lucide-react";
+import { Menu, X, Instagram, Facebook, Twitter, Mail, MapPin, Phone, ChevronRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Button } from "./ui/button";
 
-const links = [
+const navLinks = [
   { name: "Home", path: "/" },
   { name: "About", path: "/about" },
   { name: "Hotel", path: "/hotel" },
-  { name: "Adventure Park", path: "/park" },
+  { name: "Park", path: "/park" },
   { name: "Dining", path: "/dining" },
   { name: "Shopping", path: "/shopping" },
   { name: "Events", path: "/events" },
@@ -21,131 +20,194 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   const [isScrolled, setIsScrolled] = React.useState(false);
 
   React.useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 40);
-    window.addEventListener("scroll", handleScroll);
+    const handleScroll = () => setIsScrolled(window.scrollY > 60);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   React.useEffect(() => {
     setMobileMenuOpen(false);
+    window.scrollTo(0, 0);
   }, [location]);
+
+  React.useEffect(() => {
+    document.body.style.overflow = mobileMenuOpen ? "hidden" : "";
+    return () => { document.body.style.overflow = ""; };
+  }, [mobileMenuOpen]);
 
   return (
     <div className="min-h-[100dvh] flex flex-col bg-background text-foreground">
+
+      {/* ─── NAVBAR ─── */}
       <header
-        className={`fixed top-0 left-0 right-0 z-50 w-full transition-all duration-500 ${
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
           isScrolled
-            ? "bg-background/97 backdrop-blur-xl border-b border-white/5 shadow-2xl py-3"
-            : "bg-gradient-to-b from-black/60 to-transparent py-5"
+            ? "bg-background/98 backdrop-blur-xl border-b border-white/5 shadow-[0_4px_40px_rgba(0,0,0,0.6)]"
+            : "bg-transparent"
         }`}
       >
-        <div className="container mx-auto px-4 h-14 flex items-center justify-between">
-          <Link href="/" className="flex flex-col leading-none">
-            <span className="font-serif text-xl tracking-widest text-primary">DRAKE</span>
-            <span className="text-[9px] uppercase tracking-[0.2em] text-white/50">Hotel & Adventure Park Ethiopia</span>
+        <div className="container mx-auto px-6 h-16 md:h-20 flex items-center justify-between">
+          {/* Logo */}
+          <Link href="/" className="flex flex-col leading-none group shrink-0">
+            <span className="font-serif text-xl md:text-2xl tracking-[0.15em] text-primary transition-opacity group-hover:opacity-80">DRAKE</span>
+            <span className="text-[8px] uppercase tracking-[0.25em] text-white/35 mt-0.5">Hotel & Adventure Park Ethiopia</span>
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-5">
-            {links.map((link) => (
+          {/* Desktop nav */}
+          <nav className="hidden xl:flex items-center gap-1">
+            {navLinks.map((link) => (
               <Link
                 key={link.path}
                 href={link.path}
-                className={`text-[12px] uppercase tracking-wider transition-colors hover:text-primary ${
-                  location === link.path ? "text-primary" : "text-white/75"
+                className={`relative text-[11px] uppercase tracking-wider px-3.5 py-2 transition-colors hover:text-primary ${
+                  location === link.path ? "text-primary" : "text-white/60"
                 }`}
               >
                 {link.name}
+                {location === link.path && (
+                  <motion.div
+                    layoutId="nav-indicator"
+                    className="absolute bottom-0 left-3 right-3 h-px bg-primary"
+                  />
+                )}
               </Link>
             ))}
           </nav>
 
-          <div className="hidden lg:flex items-center gap-4">
+          {/* CTA */}
+          <div className="hidden xl:flex items-center gap-5">
             <Link href="/contact">
-              <Button variant="default" className="rounded-none uppercase tracking-widest text-xs px-7 py-2.5 h-auto">
+              <button className="flex items-center gap-2.5 px-7 py-2.5 bg-primary text-primary-foreground text-[10px] font-bold uppercase tracking-widest hover:bg-primary/90 transition-colors">
                 Book Now
-              </Button>
+              </button>
             </Link>
           </div>
 
+          {/* Mobile hamburger */}
           <button
-            className="lg:hidden text-white p-2"
+            className="xl:hidden relative w-8 h-8 flex flex-col items-center justify-center gap-1.5"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Toggle menu"
           >
-            {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
+            <AnimatePresence mode="wait" initial={false}>
+              {mobileMenuOpen ? (
+                <motion.div key="x" initial={{ rotate: -45, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 45, opacity: 0 }} transition={{ duration: 0.2 }}>
+                  <X size={20} className="text-white" />
+                </motion.div>
+              ) : (
+                <motion.div key="menu" initial={{ rotate: 45, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: -45, opacity: 0 }} transition={{ duration: 0.2 }}>
+                  <Menu size={20} className="text-white" />
+                </motion.div>
+              )}
+            </AnimatePresence>
           </button>
         </div>
 
+        {/* ─── Mobile menu ─── */}
         <AnimatePresence>
           {mobileMenuOpen && (
             <motion.div
-              initial={{ opacity: 0, y: -20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.25, ease: "easeOut" }}
-              className="lg:hidden absolute top-full left-0 w-full bg-background/99 backdrop-blur-2xl border-b border-white/5 shadow-2xl py-6 px-6 flex flex-col gap-2"
+              initial={{ opacity: 0, clipPath: "inset(0 0 100% 0)" }}
+              animate={{ opacity: 1, clipPath: "inset(0 0 0% 0)" }}
+              exit={{ opacity: 0, clipPath: "inset(0 0 100% 0)" }}
+              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+              className="xl:hidden fixed inset-0 top-16 bg-background/99 backdrop-blur-2xl z-40 flex flex-col"
             >
-              {links.map((link, i) => (
-                <motion.div
-                  key={link.path}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: i * 0.04 }}
-                >
-                  <Link
-                    href={link.path}
-                    className={`block py-3 text-sm uppercase tracking-widest font-medium border-b border-white/5 transition-colors hover:text-primary ${
-                      location === link.path ? "text-primary" : "text-white/70"
-                    }`}
+              <nav className="flex flex-col flex-1 container mx-auto px-6 pt-8 pb-6">
+                {navLinks.map((link, i) => (
+                  <motion.div
+                    key={link.path}
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.05 + i * 0.06, duration: 0.4 }}
                   >
-                    {link.name}
+                    <Link
+                      href={link.path}
+                      className={`flex items-center justify-between py-5 border-b border-white/5 text-base font-medium uppercase tracking-wider transition-colors hover:text-primary ${
+                        location === link.path ? "text-primary" : "text-white/70"
+                      }`}
+                    >
+                      <span>{link.name}</span>
+                      <ChevronRight size={14} className={location === link.path ? "text-primary" : "text-white/20"} />
+                    </Link>
+                  </motion.div>
+                ))}
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: 0.55 }}
+                  className="mt-8"
+                >
+                  <Link href="/contact">
+                    <button className="w-full py-4 bg-primary text-primary-foreground text-xs font-bold uppercase tracking-widest hover:bg-primary/90 transition-colors">
+                      Book Your Stay
+                    </button>
                   </Link>
                 </motion.div>
-              ))}
-              <div className="mt-4">
-                <Link href="/contact">
-                  <Button className="w-full rounded-none uppercase tracking-widest text-xs py-3 h-auto">
-                    Book Now
-                  </Button>
-                </Link>
+              </nav>
+              <div className="container mx-auto px-6 pb-10">
+                <p className="text-white/20 text-[10px] uppercase tracking-widest">Mekelle · Tigray · Ethiopia</p>
               </div>
             </motion.div>
           )}
         </AnimatePresence>
       </header>
 
+      {/* ─── PAGE ─── */}
       <main className="flex-1">
         {children}
       </main>
 
-      <footer className="bg-background border-t border-white/5 pt-20 pb-10">
-        <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
-            <div className="lg:col-span-1">
-              <span className="font-serif text-2xl tracking-widest text-primary block mb-2">DRAKE</span>
-              <span className="text-[10px] uppercase tracking-[0.2em] text-white/40 block mb-5">Hotel & Adventure Park Ethiopia</span>
-              <p className="text-muted-foreground text-sm leading-relaxed mb-6">
-                Ethiopia's first integrated five-star luxury hotel and adventure park. Located in the heart of Mekelle, Tigray.
+      {/* ─── FOOTER ─── */}
+      <footer className="bg-background border-t border-white/5">
+        {/* Top strip */}
+        <div className="bg-primary/10 border-b border-primary/10 py-5">
+          <div className="container mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div>
+              <span className="text-white text-sm font-serif">Drake Hotel & Adventure Park Ethiopia</span>
+              <span className="text-muted-foreground text-xs ml-3">— Mekelle, Tigray, Ethiopia</span>
+            </div>
+            <div className="flex gap-5">
+              <a href="#" aria-label="Instagram" className="text-white/30 hover:text-primary transition-colors"><Instagram size={16} /></a>
+              <a href="#" aria-label="Facebook" className="text-white/30 hover:text-primary transition-colors"><Facebook size={16} /></a>
+              <a href="#" aria-label="Twitter" className="text-white/30 hover:text-primary transition-colors"><Twitter size={16} /></a>
+            </div>
+          </div>
+        </div>
+
+        <div className="container mx-auto px-6 pt-20 pb-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 mb-16">
+            {/* Brand column */}
+            <div className="lg:col-span-2">
+              <span className="font-serif text-3xl tracking-[0.15em] text-primary block mb-1">DRAKE</span>
+              <span className="text-[9px] uppercase tracking-[0.25em] text-white/30 block mb-6">Hotel & Adventure Park Ethiopia</span>
+              <p className="text-muted-foreground text-sm leading-relaxed mb-8 max-w-xs">
+                Ethiopia's first integrated five-star luxury hotel and adventure park. Redefining tourism and entertainment for East Africa — built with pride in Mekelle, Tigray.
               </p>
-              <div className="flex gap-4">
-                <a href="#" className="text-white/40 hover:text-primary transition-colors" aria-label="Instagram">
-                  <Instagram size={18} />
-                </a>
-                <a href="#" className="text-white/40 hover:text-primary transition-colors" aria-label="Facebook">
-                  <Facebook size={18} />
-                </a>
-                <a href="#" className="text-white/40 hover:text-primary transition-colors" aria-label="Twitter">
-                  <Twitter size={18} />
-                </a>
+              <div className="flex flex-col gap-3">
+                <div className="flex items-center gap-3">
+                  <MapPin size={13} className="text-primary shrink-0" />
+                  <span className="text-muted-foreground text-xs">Mekelle, Tigray Region, Ethiopia</span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <Phone size={13} className="text-primary shrink-0" />
+                  <a href="tel:+251911234567" className="text-muted-foreground text-xs hover:text-primary transition-colors">+251 91 123 4567</a>
+                </div>
+                <div className="flex items-center gap-3">
+                  <Mail size={13} className="text-primary shrink-0" />
+                  <a href="mailto:info@drakehotelethiopia.com" className="text-muted-foreground text-xs hover:text-primary transition-colors">info@drakehotelethiopia.com</a>
+                </div>
               </div>
             </div>
 
+            {/* Nav links */}
             <div>
-              <h4 className="text-[10px] uppercase tracking-widest font-bold text-primary mb-5">Hotel</h4>
+              <h4 className="text-[9px] uppercase tracking-widest font-bold text-primary mb-6">Discover</h4>
               <ul className="space-y-3">
-                {links.slice(0, 4).map((link) => (
+                {navLinks.slice(0, 4).map((link) => (
                   <li key={link.path}>
-                    <Link href={link.path} className="text-muted-foreground hover:text-primary transition-colors text-sm">
+                    <Link href={link.path} className="text-muted-foreground hover:text-primary transition-colors text-sm flex items-center gap-1.5 group">
+                      <span className="w-0 group-hover:w-3 overflow-hidden transition-all duration-300 h-px bg-primary shrink-0" />
                       {link.name}
                     </Link>
                   </li>
@@ -154,11 +216,12 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             </div>
 
             <div>
-              <h4 className="text-[10px] uppercase tracking-widest font-bold text-primary mb-5">Experiences</h4>
+              <h4 className="text-[9px] uppercase tracking-widest font-bold text-primary mb-6">Experiences</h4>
               <ul className="space-y-3">
-                {links.slice(4).map((link) => (
+                {navLinks.slice(4).map((link) => (
                   <li key={link.path}>
-                    <Link href={link.path} className="text-muted-foreground hover:text-primary transition-colors text-sm">
+                    <Link href={link.path} className="text-muted-foreground hover:text-primary transition-colors text-sm flex items-center gap-1.5 group">
+                      <span className="w-0 group-hover:w-3 overflow-hidden transition-all duration-300 h-px bg-primary shrink-0" />
                       {link.name}
                     </Link>
                   </li>
@@ -167,29 +230,20 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             </div>
 
             <div>
-              <h4 className="text-[10px] uppercase tracking-widest font-bold text-primary mb-5">Contact</h4>
-              <ul className="space-y-4">
-                <li className="flex items-start gap-3">
-                  <MapPin size={14} className="text-primary shrink-0 mt-0.5" />
-                  <address className="not-italic text-sm text-muted-foreground leading-snug">
-                    Mekelle, Tigray<br />Ethiopia
-                  </address>
-                </li>
-                <li className="flex items-center gap-3">
-                  <Phone size={14} className="text-primary shrink-0" />
-                  <a href="tel:+251911234567" className="text-muted-foreground hover:text-primary text-sm transition-colors">+251 91 123 4567</a>
-                </li>
-                <li className="flex items-center gap-3">
-                  <Mail size={14} className="text-primary shrink-0" />
-                  <a href="mailto:info@drakehotelethiopia.com" className="text-muted-foreground hover:text-primary text-sm transition-colors">info@drakehotelethiopia.com</a>
-                </li>
+              <h4 className="text-[9px] uppercase tracking-widest font-bold text-primary mb-6">Hours</h4>
+              <ul className="space-y-3 text-xs text-muted-foreground">
+                <li><span className="text-white/50 block text-[9px] uppercase tracking-wider mb-0.5">Hotel</span>24/7 — 365 Days</li>
+                <li><span className="text-white/50 block text-[9px] uppercase tracking-wider mb-0.5">Adventure Park</span>9:00 AM – 10:00 PM</li>
+                <li><span className="text-white/50 block text-[9px] uppercase tracking-wider mb-0.5">Fine Dining</span>6:30 PM – 11:00 PM</li>
+                <li><span className="text-white/50 block text-[9px] uppercase tracking-wider mb-0.5">Café & Retail</span>6:00 AM – 9:00 PM</li>
               </ul>
             </div>
           </div>
 
-          <div className="border-t border-white/5 pt-8 flex flex-col md:flex-row items-center justify-between gap-3">
-            <p className="text-white/25 text-xs">&copy; {new Date().getFullYear()} Drake Hotel & Adventure Park Ethiopia. All rights reserved.</p>
-            <p className="text-white/25 text-xs">The first of its kind in Ethiopia — Mekelle, Tigray</p>
+          {/* Bottom bar */}
+          <div className="border-t border-white/5 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+            <p className="text-white/20 text-[10px] tracking-wide">&copy; {new Date().getFullYear()} Drake Hotel & Adventure Park Ethiopia. All rights reserved.</p>
+            <p className="text-white/15 text-[10px] tracking-wider uppercase">The First of Its Kind in Ethiopia</p>
           </div>
         </div>
       </footer>

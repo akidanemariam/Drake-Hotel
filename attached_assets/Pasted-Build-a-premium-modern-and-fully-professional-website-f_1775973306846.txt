@@ -1,0 +1,134 @@
+Build a premium, modern, and fully professional website for a new luxury destination brand called **Drake Hotel & Adventure Park Ethiopia**.
+
+This business is a **unique combination of a luxury hotel, roller coaster amusement park, restaurants, dessert places, food spots, and retail stores** all in one destination. It is located in **Mekelle, Tigray, Ethiopia**. It will be the **first Drake Hotel in Ethiopia** and also the **first roller coaster amusement park in Ethiopia**.
+
+I want the website to look like it was designed by a top professional web design agency. It should feel **luxurious, modern, visually impressive, high-end, clean, interactive, and polished**. The website should be strong enough that I could confidently present it to the owner of Drake Hotel as a serious business proposal.
+
+### Main goals
+
+* Showcase the hotel, amusement park, dining, shopping, and entertainment experience in one brand
+* Make the destination feel exciting, elegant, and world-class
+* Highlight that this is a landmark attraction in Ethiopia and especially in Mekelle, Tigray
+* Make the site visually stunning and realistic, as if it were for a real business launch
+* Make it mobile-friendly, responsive, and professional on all screen sizes
+
+### Style and branding
+
+* Use a **luxury hospitality + modern entertainment** style
+* The design should balance:
+
+  * elegance of a five-star hotel
+  * excitement of a world-class amusement park
+  * warmth and cultural pride connected to Ethiopia
+* Use refined typography, smooth animations, beautiful spacing, premium layouts, and strong visual hierarchy
+* Color palette should feel upscale and memorable, possibly inspired by luxury neutrals with rich accent colors
+* Include high-quality placeholder images or sections for:
+
+  * hotel rooms and suites
+  * roller coasters and rides
+  * restaurants and cafes
+  * dessert places
+  * shopping/stores
+  * family entertainment
+  * rooftop or scenic experiences
+  * Ethiopian cultural influence where appropriate
+
+### Website pages / sections
+
+Create a full multi-section website with these pages or page sections:
+
+1. **Home**
+
+   * large hero section with strong headline
+   * short brand story
+   * highlight hotel + park + dining + shopping
+   * call-to-action buttons such as Book Stay, Explore Park, Dining, Contact
+
+2. **About**
+
+   * explain the concept
+   * mention it is the first Drake Hotel in Ethiopia
+   * mention it is the first roller coaster park in Ethiopia
+   * highlight the location in Mekelle, Tigray
+   * include vision, mission, and what makes it special
+
+3. **Hotel**
+
+   * rooms, suites, amenities, luxury features
+   * spa, pool, fitness, event spaces, family-friendly features
+   * attractive room cards and booking-style layout
+
+4. **Adventure Park**
+
+   * roller coasters, rides, attractions, kids area, thrill rides
+   * sections for families, children, and thrill seekers
+   * park map preview or attraction cards
+
+5. **Dining**
+
+   * fine dining restaurant
+   * casual restaurant
+   * cafes
+   * dessert and pastry shops
+   * food court or street-food-inspired dining area
+   * beautiful menu-style cards
+
+6. **Shopping**
+
+   * boutique stores
+   * gift shops
+   * local artisan-inspired shopping
+   * luxury retail feel
+
+7. **Events / Experiences**
+
+   * weddings
+   * conferences
+   * birthdays
+   * family events
+   * tourism packages
+   * seasonal festivals or entertainment nights
+
+8. **Contact / Booking**
+
+   * contact form
+   * booking inquiry section
+   * map/location section
+   * phone/email placeholders
+   * newsletter signup
+
+### Features to include
+
+* Responsive design
+* Smooth scrolling
+* Modern animations
+* Sticky navigation bar
+* Elegant footer
+* Strong CTA buttons throughout
+* Testimonial section
+* FAQ section
+* Gallery section
+* Professional cards and section transitions
+* Booking/contact forms
+* Clean code structure
+
+### Technical requirements
+
+* Build it with clean, organized, production-quality code
+* Make the frontend look highly polished and realistic
+* Use modern UI/UX best practices
+* Prioritize visual quality and presentation
+* Add reusable components where possible
+* Make the layout feel premium and investor-ready
+* Use placeholder content and images where needed, but make everything look believable and complete
+
+### Extra direction
+
+Do not make this look childish or generic. Make it look like a real luxury destination brand website that blends:
+
+* **five-star hotel**
+* **iconic amusement park**
+* **upscale dining**
+* **shopping and entertainment destination**
+
+The final result should impress a business owner and feel like a serious, high-value hospitality and tourism concept for Ethiopia.
