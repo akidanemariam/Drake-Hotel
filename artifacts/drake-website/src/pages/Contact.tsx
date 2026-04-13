@@ -58,14 +58,14 @@ export default function Contact() {
             <div className="h-px w-8 bg-primary" />
             <span className="text-primary tracking-[0.3em] uppercase text-[10px] font-bold">We're Here for You</span>
           </motion.div>
-          <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1, duration: 0.9, ease: [0.22, 1, 0.36, 1] }} className="text-5xl md:text-7xl font-serif text-white leading-[0.9]">
+          <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1, duration: 0.9, ease: [0.22, 1, 0.36, 1] }} className="text-4xl sm:text-5xl md:text-6xl font-serif text-white leading-[0.9]">
             Get in<br /><span className="text-primary italic">Touch</span>
           </motion.h1>
         </motion.div>
       </section>
 
       {/* FORM + INFO */}
-      <section className="py-28 bg-background">
+      <section className="py-14 md:py-20 lg:py-28 bg-background">
         <div className="container mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-16 max-w-7xl mx-auto">
 
@@ -235,7 +235,7 @@ export default function Contact() {
       </section>
 
       {/* NEWSLETTER */}
-      <section className="relative py-24 overflow-hidden">
+      <section className="relative py-12 md:py-16 lg:py-24 overflow-hidden">
         <div className="absolute inset-0">
           <img src="https://images.unsplash.com/photo-1542314831-c6a4d142481f?q=80&w=2070&auto=format&fit=crop" alt="" className="w-full h-full object-cover opacity-15" />
           <div className="absolute inset-0 bg-primary/90" />

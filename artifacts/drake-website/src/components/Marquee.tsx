@@ -39,7 +39,7 @@ function MarqueeRow({ speed = 30, reverse = false }: { speed?: number; reverse?:
 export default function Marquee() {
   return (
     <div className="py-4 bg-primary text-primary-foreground overflow-hidden">
-      <MarqueeRow speed={35} />
+      <MarqueeRow speed={22} />
     </div>
   );
 }

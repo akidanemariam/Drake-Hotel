@@ -107,7 +107,7 @@ export default function Park() {
   return (
     <div className="flex flex-col">
       {/* HERO */}
-      <section ref={heroRef} className="relative h-[90vh] flex items-end overflow-hidden">
+      <section ref={heroRef} className="relative h-[75vh] lg:h-[85vh] xl:h-[90vh] flex items-end overflow-hidden">
         <motion.div className="absolute inset-0 z-0" style={{ y: heroY }}>
           <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=2069&auto=format&fit=crop" className="w-full h-[120%] object-cover" alt="Park Hero" />
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-background/20" />
@@ -119,7 +119,7 @@ export default function Park() {
             <div className="h-px w-8 bg-primary" />
             <span className="text-primary tracking-[0.3em] uppercase text-[10px] font-bold">Ethiopia's First</span>
           </motion.div>
-          <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1, duration: 0.9, ease: [0.22, 1, 0.36, 1] }} className="text-5xl md:text-7xl lg:text-8xl font-serif text-white leading-[0.9] mb-6">
+          <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1, duration: 0.9, ease: [0.22, 1, 0.36, 1] }} className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-serif text-white leading-[0.9] mb-6">
             Drake Adventure<br /><span className="text-primary italic">Park</span>
           </motion.h1>
           <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="text-base md:text-lg text-white/60 max-w-xl font-light leading-relaxed mb-10">
@@ -136,7 +136,7 @@ export default function Park() {
       </section>
 
       {/* STATS */}
-      <section className="py-24 bg-card border-b border-white/5">
+      <section className="py-12 md:py-16 lg:py-24 bg-card border-b border-white/5">
         <div className="container mx-auto px-6">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-12">
             {stats.map((s, i) => (
@@ -149,14 +149,14 @@ export default function Park() {
       </section>
 
       {/* ZONES */}
-      <section className="py-28 bg-background">
+      <section className="py-14 md:py-20 lg:py-28 bg-background">
         <div className="container mx-auto px-6">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-20">
             <div className="flex items-center gap-3 mb-5">
               <div className="h-px w-8 bg-primary" />
               <span className="text-primary tracking-[0.3em] uppercase text-[10px] font-bold">The Attractions</span>
             </div>
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif text-white leading-tight">
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif text-white leading-tight">
               Four Worlds of<br /><span className="text-primary italic">Adventure</span>
             </h2>
           </motion.div>
@@ -210,7 +210,7 @@ export default function Park() {
       </section>
 
       {/* INFO STRIP */}
-      <section className="py-16 bg-card border-y border-white/5">
+      <section className="py-10 md:py-14 lg:py-16 bg-card border-y border-white/5">
         <div className="container mx-auto px-6">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
             {[
@@ -228,7 +228,7 @@ export default function Park() {
       </section>
 
       {/* CTA */}
-      <section className="relative py-28 overflow-hidden">
+      <section className="relative py-14 md:py-20 lg:py-28 overflow-hidden">
         <div className="absolute inset-0">
           <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=2069&auto=format&fit=crop" className="w-full h-full object-cover opacity-15" alt="" />
           <div className="absolute inset-0 bg-primary/90" />

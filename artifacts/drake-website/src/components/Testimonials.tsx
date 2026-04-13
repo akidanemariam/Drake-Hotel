@@ -58,7 +58,7 @@ export default function Testimonials() {
   };
 
   return (
-    <section className="py-28 bg-card border-y border-white/5 relative overflow-hidden">
+    <section className="py-14 md:py-20 lg:py-28 bg-card border-y border-white/5 relative overflow-hidden">
       {/* Decorative watermark */}
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden">
         <span className="font-serif text-[18vw] text-white/[0.018] leading-none">"</span>

@@ -39,7 +39,7 @@ const faqs = [
 
 export default function FAQSection() {
   return (
-    <section className="py-28 bg-background">
+    <section className="py-14 md:py-20 lg:py-28 bg-background">
       <div className="container mx-auto px-4 max-w-4xl">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

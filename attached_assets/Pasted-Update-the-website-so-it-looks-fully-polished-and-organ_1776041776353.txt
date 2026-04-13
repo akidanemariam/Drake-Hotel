@@ -1,0 +1,71 @@
+Update the website so it looks fully polished and organized on **all screen sizes**, especially on a **14-inch laptop**, not just a large 32-inch monitor.
+
+Right now the site looks acceptable on a very large screen, but on smaller laptops it becomes too disorganized. I need you to fix the layout and responsiveness so it looks clean, balanced, and professional across:
+
+* 32-inch monitors
+* standard desktop screens
+* 14-inch laptops
+* tablets
+* mobile phones
+
+### Priority fixes
+
+1. **Improve responsiveness on all devices**
+
+   * Make every section scale properly across screen sizes
+   * Fix spacing, alignment, text wrapping, image sizing, and card layouts
+   * Avoid oversized sections, broken grids, overlapping elements, and awkward empty space
+   * Make sure navigation, hero sections, cards, buttons, and footers all adapt smoothly
+   * Use proper responsive breakpoints and test for laptop-sized screens carefully
+
+2. **Fix the homepage animation**
+
+   * The circular rotating text on the homepage is spinning too fast
+   * Slow it down so it feels smooth, elegant, premium, and not distracting
+   * Make the animation subtle and professional
+
+3. **Add images everywhere they are missing**
+
+   * Every major section should have a fitting image, even if it is a temporary placeholder
+   * Do not leave blank image areas or unfinished sections
+   * Use high-quality placeholder images that match the concept and feel realistic
+
+### Image direction
+
+Use placeholder images that fit this brand and concept:
+
+* luxury hotel exterior
+* elegant hotel lobby
+* hotel rooms and suites
+* roller coasters and amusement park rides
+* family entertainment areas
+* restaurants and fine dining
+* cafes and dessert places
+* shopping and boutique stores
+* event spaces
+* Ethiopia-inspired hospitality and destination feel
+
+Make sure the images:
+
+* are sized properly
+* do not stretch or distort
+* fit neatly within their containers
+* look good on all screen sizes
+* maintain a professional and premium look
+
+### Design expectations
+
+* Keep the site modern, luxury, and professional
+* Make the layout feel intentional and well-structured on smaller screens
+* Maintain a high-end hospitality + entertainment brand identity
+* Prioritize visual balance, clean sections, and consistency
+
+### Technical expectations
+
+* Refine the CSS and layout system for true responsiveness
+* Use better grid/flex behavior where needed
+* Adjust typography, spacing, padding, margins, and section heights for smaller screens
+* Make image containers responsive and consistent
+* Ensure the final result feels like a professionally built production-ready website
+
+Do a full pass across the entire site and fix all responsiveness issues, not just one page.

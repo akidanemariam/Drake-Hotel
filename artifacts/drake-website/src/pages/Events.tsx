@@ -57,7 +57,7 @@ export default function Events() {
   return (
     <div className="flex flex-col">
       {/* HERO */}
-      <section ref={heroRef} className="relative h-[85vh] flex items-end overflow-hidden">
+      <section ref={heroRef} className="relative h-[70vh] lg:h-[80vh] xl:h-[85vh] flex items-end overflow-hidden">
         <motion.div className="absolute inset-0 z-0" style={{ y: heroY }}>
           <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=2069&auto=format&fit=crop" className="w-full h-[120%] object-cover" alt="Events Hero" />
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/55 to-background/20" />
@@ -69,7 +69,7 @@ export default function Events() {
             <div className="h-px w-8 bg-primary" />
             <span className="text-primary tracking-[0.3em] uppercase text-[10px] font-bold">Events & Occasions</span>
           </motion.div>
-          <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1, duration: 0.9, ease: [0.22, 1, 0.36, 1] }} className="text-5xl md:text-7xl lg:text-8xl font-serif text-white leading-[0.9] mb-6">
+          <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1, duration: 0.9, ease: [0.22, 1, 0.36, 1] }} className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-serif text-white leading-[0.9] mb-6">
             Unforgettable<br /><span className="text-primary italic">Moments</span>
           </motion.h1>
           <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="text-base md:text-lg text-white/60 max-w-xl font-light leading-relaxed mb-10">
@@ -86,7 +86,7 @@ export default function Events() {
       </section>
 
       {/* EVENTS */}
-      <section className="py-28 bg-background">
+      <section className="py-14 md:py-20 lg:py-28 bg-background">
         <div className="container mx-auto px-6">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-20">
             <div className="flex items-center gap-3 mb-5">
@@ -108,7 +108,7 @@ export default function Events() {
                 transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
                 className={`flex flex-col lg:flex-row gap-0 ${i % 2 !== 0 ? "lg:flex-row-reverse" : ""}`}
               >
-                <div className="w-full lg:w-1/2 overflow-hidden group relative h-[320px] md:h-[420px] lg:h-auto lg:min-h-[480px]">
+                <div className="w-full lg:w-1/2 overflow-hidden group relative h-[260px] md:h-[340px] lg:h-auto lg:min-h-[380px] xl:min-h-[480px]">
                   <img
                     src={event.img}
                     alt={event.title}
@@ -121,7 +121,7 @@ export default function Events() {
                 </div>
 
                 <div className={`w-full lg:w-1/2 flex flex-col justify-center py-14 ${i % 2 !== 0 ? "lg:pr-16 xl:pr-24 lg:pl-8" : "lg:pl-16 xl:pl-24 lg:pr-8"} px-6`}>
-                  <h3 className="text-3xl md:text-4xl lg:text-5xl font-serif text-white mb-6 leading-tight">{event.title}</h3>
+                  <h3 className="text-2xl md:text-3xl lg:text-4xl font-serif text-white mb-6 leading-tight">{event.title}</h3>
                   <p className="text-muted-foreground text-base md:text-lg leading-relaxed mb-8">{event.desc}</p>
                   <ul className="space-y-3 mb-10 border-t border-white/5 pt-8">
                     {event.features.map((f, fi) => (
@@ -145,7 +145,7 @@ export default function Events() {
       </section>
 
       {/* CTA */}
-      <section className="relative py-28 overflow-hidden">
+      <section className="relative py-14 md:py-20 lg:py-28 overflow-hidden">
         <div className="absolute inset-0">
           <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=2069&auto=format&fit=crop" className="w-full h-full object-cover opacity-15" alt="" />
           <div className="absolute inset-0 bg-primary/90" />

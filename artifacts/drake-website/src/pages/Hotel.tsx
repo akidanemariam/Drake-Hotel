@@ -61,10 +61,10 @@ export default function Hotel() {
     <div className="flex flex-col">
 
       {/* HERO */}
-      <section ref={heroRef} className="relative h-[90vh] flex items-end overflow-hidden">
+      <section ref={heroRef} className="relative h-[75vh] lg:h-[85vh] xl:h-[90vh] flex items-end overflow-hidden">
         <motion.div className="absolute inset-0 z-0" style={{ y: heroY }}>
           <img
-            src="https://images.unsplash.com/photo-1542314831-c6a4d142481f?q=80&w=2070&auto=format&fit=crop"
+            src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?q=80&w=2070&auto=format&fit=crop"
             className="w-full h-[120%] object-cover"
             alt="Hotel Hero"
           />
@@ -98,14 +98,14 @@ export default function Hotel() {
       </section>
 
       {/* ROOMS */}
-      <section className="py-28 bg-background">
+      <section className="py-14 md:py-20 lg:py-28 bg-background">
         <div className="container mx-auto px-6">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-20">
             <div className="flex items-center gap-3 mb-5">
               <div className="h-px w-8 bg-primary" />
               <span className="text-primary tracking-[0.3em] uppercase text-[10px] font-bold">Accommodations</span>
             </div>
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif text-white leading-tight">
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif text-white leading-tight">
               Rooms &<br /><span className="text-primary italic">Suites</span>
             </h2>
           </motion.div>
@@ -120,7 +120,7 @@ export default function Hotel() {
                 transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
                 className={`flex flex-col lg:flex-row gap-0 ${i % 2 !== 0 ? "lg:flex-row-reverse" : ""}`}
               >
-                <div className="w-full lg:w-1/2 overflow-hidden group relative h-[320px] md:h-[420px] lg:h-auto lg:min-h-[520px]">
+                <div className="w-full lg:w-1/2 overflow-hidden group relative h-[260px] md:h-[340px] lg:h-auto lg:min-h-[420px] xl:min-h-[520px]">
                   <img
                     src={room.img}
                     alt={room.name}
@@ -133,7 +133,7 @@ export default function Hotel() {
                 </div>
 
                 <div className={`w-full lg:w-1/2 flex flex-col justify-center py-14 ${i % 2 !== 0 ? "lg:pr-16 xl:pr-24 lg:pl-8" : "lg:pl-16 xl:pl-24 lg:pr-8"} px-6`}>
-                  <h3 className="text-3xl md:text-4xl lg:text-5xl font-serif text-white mb-6 leading-tight">{room.name}</h3>
+                  <h3 className="text-2xl md:text-3xl lg:text-4xl font-serif text-white mb-6 leading-tight">{room.name}</h3>
                   <p className="text-muted-foreground text-base md:text-lg leading-relaxed mb-8">{room.desc}</p>
                   <ul className="space-y-3 mb-10 border-t border-white/5 pt-8">
                     {room.features.map((f, fi) => (
@@ -157,7 +157,7 @@ export default function Hotel() {
       </section>
 
       {/* AMENITIES */}
-      <section className="py-28 bg-card border-y border-white/5">
+      <section className="py-14 md:py-20 lg:py-28 bg-card border-y border-white/5">
         <div className="container mx-auto px-6">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
             <div>
@@ -202,7 +202,7 @@ export default function Hotel() {
       </section>
 
       {/* FINE TOUCHES */}
-      <section className="py-28 bg-background">
+      <section className="py-14 md:py-20 lg:py-28 bg-background">
         <div className="container mx-auto px-6">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-16">
             <div className="flex items-center justify-center gap-4 mb-5">
@@ -233,7 +233,7 @@ export default function Hotel() {
       <GalleryGrid />
 
       {/* BOOKING CTA */}
-      <section className="relative py-28 overflow-hidden">
+      <section className="relative py-14 md:py-20 lg:py-28 overflow-hidden">
         <div className="absolute inset-0">
           <img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?q=80&w=2070&auto=format&fit=crop" className="w-full h-full object-cover opacity-20" alt="" />
           <div className="absolute inset-0 bg-primary/85" />

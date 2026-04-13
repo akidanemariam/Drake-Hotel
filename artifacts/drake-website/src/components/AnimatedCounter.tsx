@@ -39,7 +39,7 @@ export function AnimatedCounter({ value, label, description }: CounterProps) {
 
   return (
     <div ref={ref} className="text-center group">
-      <span className="text-6xl md:text-7xl lg:text-8xl font-serif text-primary block mb-3 tabular-nums leading-none">
+      <span className="text-5xl md:text-6xl lg:text-7xl font-serif text-primary block mb-3 tabular-nums leading-none">
         {displayed}
       </span>
       <span className="text-white text-sm uppercase tracking-[0.2em] font-bold block mb-2">{label}</span>

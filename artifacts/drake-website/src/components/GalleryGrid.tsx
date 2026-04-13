@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { Link } from "wouter";
 
 const images = [
-  { src: "https://images.unsplash.com/photo-1542314831-c6a4d142481f?q=80&w=2070&auto=format&fit=crop", label: "Hotel Exterior", tall: true },
+  { src: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?q=80&w=2070&auto=format&fit=crop", label: "Hotel Exterior", tall: true },
   { src: "https://images.unsplash.com/photo-1578683010236-d716f9a3f461?q=80&w=2070&auto=format&fit=crop", label: "Executive Suite", tall: false },
   { src: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?q=80&w=2070&auto=format&fit=crop", label: "Infinity Pool", tall: false },
   { src: "https://images.unsplash.com/photo-1506157786151-b8491531f063?q=80&w=2070&auto=format&fit=crop", label: "Tigray Landscape", tall: true },
@@ -16,14 +16,14 @@ const images = [
 
 export default function GalleryGrid() {
   return (
-    <section className="py-28 bg-background">
+    <section className="py-14 md:py-20 lg:py-28 bg-background">
       <div className="container mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
-          className="flex flex-col md:flex-row items-start md:items-end justify-between mb-14 gap-6"
+          className="flex flex-col md:flex-row items-start md:items-end justify-between mb-8 md:mb-14 gap-6"
         >
           <div>
             <div className="flex items-center gap-3 mb-4">

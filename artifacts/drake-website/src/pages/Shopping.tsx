@@ -56,7 +56,7 @@ export default function Shopping() {
   return (
     <div className="flex flex-col">
       {/* HERO */}
-      <section ref={heroRef} className="relative h-[80vh] flex items-end overflow-hidden">
+      <section ref={heroRef} className="relative h-[65vh] lg:h-[75vh] xl:h-[80vh] flex items-end overflow-hidden">
         <motion.div className="absolute inset-0 z-0" style={{ y: heroY }}>
           <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=2070&auto=format&fit=crop" className="w-full h-[120%] object-cover" alt="Shopping Hero" />
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/55 to-background/20" />
@@ -68,7 +68,7 @@ export default function Shopping() {
             <div className="h-px w-8 bg-primary" />
             <span className="text-primary tracking-[0.3em] uppercase text-[10px] font-bold">Retail & Boutiques</span>
           </motion.div>
-          <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1, duration: 0.9, ease: [0.22, 1, 0.36, 1] }} className="text-5xl md:text-7xl lg:text-8xl font-serif text-white leading-[0.9] mb-6">
+          <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1, duration: 0.9, ease: [0.22, 1, 0.36, 1] }} className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-serif text-white leading-[0.9] mb-6">
             Shop at<br /><span className="text-primary italic">Drake</span>
           </motion.h1>
           <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="text-base md:text-lg text-white/60 max-w-xl font-light leading-relaxed">
@@ -78,7 +78,7 @@ export default function Shopping() {
       </section>
 
       {/* STORES GRID */}
-      <section className="py-28 bg-background">
+      <section className="py-14 md:py-20 lg:py-28 bg-background">
         <div className="container mx-auto px-6">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-20">
             <div className="flex items-center gap-3 mb-5">
@@ -125,7 +125,7 @@ export default function Shopping() {
       </section>
 
       {/* FEATURED ITEMS */}
-      <section className="py-28 bg-card border-y border-white/5">
+      <section className="py-14 md:py-20 lg:py-28 bg-card border-y border-white/5">
         <div className="container mx-auto px-6">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
             <div>
@@ -168,7 +168,7 @@ export default function Shopping() {
       </section>
 
       {/* CTA */}
-      <section className="relative py-28 overflow-hidden">
+      <section className="relative py-14 md:py-20 lg:py-28 overflow-hidden">
         <div className="absolute inset-0">
           <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=2070&auto=format&fit=crop" className="w-full h-full object-cover opacity-15" alt="" />
           <div className="absolute inset-0 bg-primary/90" />

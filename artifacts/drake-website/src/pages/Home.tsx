@@ -14,7 +14,7 @@ const pillars = [
     title: "Five-Star Hotel",
     tag: "Accommodations",
     desc: "Opulent suites, butler service, an infinity pool, and world-class spa — every detail perfected for the most discerning guests.",
-    img: "https://images.unsplash.com/photo-1542314831-c6a4d142481f?q=80&w=2070&auto=format&fit=crop",
+    img: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?q=80&w=2070&auto=format&fit=crop",
     link: "/hotel",
     cta: "Explore Hotel"
   },
@@ -147,7 +147,7 @@ export default function Home() {
       <section ref={heroRef} className="relative h-[100dvh] flex flex-col items-center justify-center overflow-hidden">
         <motion.div className="absolute inset-0 z-0" style={{ y: heroY }}>
           <img
-            src="https://images.unsplash.com/photo-1542314831-c6a4d142481f?q=80&w=2070&auto=format&fit=crop"
+            src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?q=80&w=2070&auto=format&fit=crop"
             alt="Drake Hotel"
             className="w-full h-[120%] object-cover"
           />
@@ -169,14 +169,14 @@ export default function Home() {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="flex items-center justify-center gap-4 mb-10"
+            className="flex items-center justify-center gap-4 mb-6"
           >
             <div className="h-px w-12 bg-primary/60" />
             <span className="text-primary tracking-[0.4em] uppercase text-xs font-bold">Mekelle · Tigray · Ethiopia</span>
             <div className="h-px w-12 bg-primary/60" />
           </motion.div>
 
-          <h1 className="text-6xl sm:text-7xl md:text-8xl lg:text-[9rem] font-serif text-white leading-[0.9] mb-10 perspective-1000">
+          <h1 className="text-5xl sm:text-6xl md:text-6xl lg:text-7xl 2xl:text-[8rem] font-serif text-white leading-[0.95] mb-8 perspective-1000">
             {heroWords.map((word, i) => (
               <HeroWord key={i} word={word} delay={0.15 + i * 0.12} />
             ))}
@@ -231,14 +231,14 @@ export default function Home() {
       <Marquee />
 
       {/* ═══════════════════════════════════ BRAND PILLARS ═══════════════════════════════════ */}
-      <section className="py-28 bg-background">
+      <section className="py-14 md:py-20 lg:py-28 bg-background">
         <div className="container mx-auto px-4 xl:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
-            className="flex flex-col md:flex-row items-start md:items-end justify-between mb-16 gap-6"
+            className="flex flex-col md:flex-row items-start md:items-end justify-between mb-10 md:mb-16 gap-6"
           >
             <div>
               <div className="flex items-center gap-3 mb-4">
@@ -264,7 +264,7 @@ export default function Home() {
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1, duration: 0.7 }}
               >
-                <Link href={p.link} className="block group relative overflow-hidden h-[520px] md:h-[580px]">
+                <Link href={p.link} className="block group relative overflow-hidden h-[320px] md:h-[400px] lg:h-[460px] xl:h-[520px]">
                   <img
                     src={p.img}
                     alt={p.title}
@@ -306,7 +306,7 @@ export default function Home() {
       </section>
 
       {/* ═══════════════════════════════════ MANIFESTO ═══════════════════════════════════ */}
-      <section ref={manifestoRef} className="relative py-32 bg-card border-y border-white/5 overflow-hidden">
+      <section ref={manifestoRef} className="relative py-14 md:py-20 lg:py-28 bg-card border-y border-white/5 overflow-hidden">
         {/* Decorative watermark */}
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden">
           <span className="font-serif text-[20vw] text-white/[0.02] leading-none whitespace-nowrap">DRAKE</span>
@@ -406,7 +406,7 @@ export default function Home() {
       ))}
 
       {/* ═══════════════════════════════════ STATS ═══════════════════════════════════ */}
-      <section className="py-28 bg-card border-y border-white/5 relative overflow-hidden">
+      <section className="py-14 md:py-20 lg:py-28 bg-card border-y border-white/5 relative overflow-hidden">
         <div className="absolute inset-0 pointer-events-none select-none flex items-center justify-center overflow-hidden">
           <span className="font-serif text-[30vw] text-white/[0.015] leading-none">★</span>
         </div>
@@ -441,20 +441,20 @@ export default function Home() {
       </section>
 
       {/* ═══════════════════════════════════ EXPERIENCES ═══════════════════════════════════ */}
-      <section className="py-28 bg-background">
+      <section className="py-14 md:py-20 lg:py-28 bg-background">
         <div className="container mx-auto px-4">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="flex flex-col md:flex-row items-start md:items-end justify-between mb-16 gap-6"
+            className="flex flex-col md:flex-row items-start md:items-end justify-between mb-10 md:mb-16 gap-6"
           >
             <div>
               <div className="flex items-center gap-3 mb-4">
                 <div className="h-px w-8 bg-primary" />
                 <span className="text-primary tracking-[0.3em] uppercase text-[10px] font-bold">For Every Guest</span>
               </div>
-              <h2 className="text-4xl md:text-5xl font-serif text-white leading-tight">
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif text-white leading-tight">
                 What Brings<br /><span className="text-primary italic">You Here?</span>
               </h2>
             </div>

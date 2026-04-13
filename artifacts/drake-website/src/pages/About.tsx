@@ -33,7 +33,7 @@ export default function About() {
   return (
     <div className="flex flex-col">
       {/* HERO */}
-      <section ref={heroRef} className="relative h-[85vh] flex items-end overflow-hidden">
+      <section ref={heroRef} className="relative h-[70vh] lg:h-[80vh] xl:h-[85vh] flex items-end overflow-hidden">
         <motion.div className="absolute inset-0 z-0" style={{ y: heroY }}>
           <img
             src="https://images.unsplash.com/photo-1506157786151-b8491531f063?q=80&w=2070&auto=format&fit=crop"
@@ -49,7 +49,7 @@ export default function About() {
             <div className="h-px w-8 bg-primary" />
             <span className="text-primary tracking-[0.3em] uppercase text-[10px] font-bold">The Vision</span>
           </motion.div>
-          <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1, duration: 0.9, ease: [0.22, 1, 0.36, 1] }} className="text-5xl md:text-7xl lg:text-8xl font-serif text-white leading-[0.9] max-w-4xl mb-6">
+          <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1, duration: 0.9, ease: [0.22, 1, 0.36, 1] }} className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-serif text-white leading-[0.9] max-w-4xl mb-6">
             A Monument to<br /><span className="text-primary italic">Ambition & Pride</span>
           </motion.h1>
           <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="text-base md:text-lg text-white/60 font-light max-w-2xl leading-relaxed">
@@ -59,14 +59,14 @@ export default function About() {
       </section>
 
       {/* FIRSTS IN ETHIOPIA */}
-      <section className="py-28 bg-background">
+      <section className="py-14 md:py-20 lg:py-28 bg-background">
         <div className="container mx-auto px-6">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-16">
             <div className="flex items-center gap-3 mb-5">
               <div className="h-px w-8 bg-primary" />
               <span className="text-primary tracking-[0.3em] uppercase text-[10px] font-bold">Milestones</span>
             </div>
-            <h2 className="text-4xl md:text-5xl font-serif text-white leading-tight">
+            <h2 className="text-3xl md:text-4xl font-serif text-white leading-tight">
               Firsts for<br /><span className="text-primary italic">Ethiopia</span>
             </h2>
           </motion.div>
@@ -136,14 +136,14 @@ export default function About() {
       </section>
 
       {/* VALUES */}
-      <section className="py-28 bg-background">
+      <section className="py-14 md:py-20 lg:py-28 bg-background">
         <div className="container mx-auto px-6">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-16">
             <div className="flex items-center gap-3 mb-5">
               <div className="h-px w-8 bg-primary" />
               <span className="text-primary tracking-[0.3em] uppercase text-[10px] font-bold">Our Foundation</span>
             </div>
-            <h2 className="text-4xl md:text-5xl font-serif text-white leading-tight">
+            <h2 className="text-3xl md:text-4xl font-serif text-white leading-tight">
               The Values We<br /><span className="text-primary italic">Build On</span>
             </h2>
           </motion.div>
@@ -169,14 +169,14 @@ export default function About() {
       </section>
 
       {/* LEADERSHIP */}
-      <section className="py-28 bg-card border-t border-white/5">
+      <section className="py-14 md:py-20 lg:py-28 bg-card border-t border-white/5">
         <div className="container mx-auto px-6">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-16">
             <div className="flex items-center gap-3 mb-5">
               <div className="h-px w-8 bg-primary" />
               <span className="text-primary tracking-[0.3em] uppercase text-[10px] font-bold">Leadership</span>
             </div>
-            <h2 className="text-4xl md:text-5xl font-serif text-white leading-tight">
+            <h2 className="text-3xl md:text-4xl font-serif text-white leading-tight">
               The People Behind<br /><span className="text-primary italic">The Vision</span>
             </h2>
           </motion.div>
@@ -203,7 +203,7 @@ export default function About() {
       </section>
 
       {/* CTA */}
-      <section className="relative py-28 overflow-hidden">
+      <section className="relative py-14 md:py-20 lg:py-28 overflow-hidden">
         <div className="absolute inset-0">
           <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?q=80&w=2070&auto=format&fit=crop" className="w-full h-full object-cover opacity-15" alt="" />
           <div className="absolute inset-0 bg-primary/90" />

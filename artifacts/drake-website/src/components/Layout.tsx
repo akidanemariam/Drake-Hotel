@@ -54,12 +54,12 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           </Link>
 
           {/* Desktop nav */}
-          <nav className="hidden xl:flex items-center gap-1">
+          <nav className="hidden lg:flex items-center gap-1">
             {navLinks.map((link) => (
               <Link
                 key={link.path}
                 href={link.path}
-                className={`relative text-[11px] uppercase tracking-wider px-3.5 py-2 transition-colors hover:text-primary ${
+                className={`relative text-[10px] uppercase tracking-wider px-2.5 py-2 transition-colors hover:text-primary ${
                   location === link.path ? "text-primary" : "text-white/60"
                 }`}
               >
@@ -75,9 +75,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           </nav>
 
           {/* CTA */}
-          <div className="hidden xl:flex items-center gap-5">
+          <div className="hidden lg:flex items-center gap-5">
             <Link href="/contact">
-              <button className="flex items-center gap-2.5 px-7 py-2.5 bg-primary text-primary-foreground text-[10px] font-bold uppercase tracking-widest hover:bg-primary/90 transition-colors">
+              <button className="flex items-center gap-2.5 px-5 py-2.5 bg-primary text-primary-foreground text-[10px] font-bold uppercase tracking-widest hover:bg-primary/90 transition-colors">
                 Book Now
               </button>
             </Link>
@@ -85,7 +85,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
           {/* Mobile hamburger */}
           <button
-            className="xl:hidden relative w-8 h-8 flex flex-col items-center justify-center gap-1.5"
+            className="lg:hidden relative w-8 h-8 flex flex-col items-center justify-center gap-1.5"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Toggle menu"
           >
@@ -111,7 +111,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               animate={{ opacity: 1, clipPath: "inset(0 0 0% 0)" }}
               exit={{ opacity: 0, clipPath: "inset(0 0 100% 0)" }}
               transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-              className="xl:hidden fixed inset-0 top-16 bg-background/99 backdrop-blur-2xl z-40 flex flex-col"
+              className="lg:hidden fixed inset-0 top-16 bg-background/99 backdrop-blur-2xl z-40 flex flex-col"
             >
               <nav className="flex flex-col flex-1 container mx-auto px-6 pt-8 pb-6">
                 {navLinks.map((link, i) => (
